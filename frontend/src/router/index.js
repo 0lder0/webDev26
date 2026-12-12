@@ -14,8 +14,8 @@ const routes = [
     meta: { requiresAuth: true }
   },
   {
-    path: '/contactus',
-    name: 'contactus',
+    path: '/contact',
+    name: 'contact',
     component: ContactUsView
   },
   {

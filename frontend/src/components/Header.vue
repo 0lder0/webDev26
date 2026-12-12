@@ -5,10 +5,7 @@
                 <router-link to = "/">Home</router-link>| 
             </li>
             <li>
-                <router-link to = "/signup">Signup</router-link>|
-            </li>
-            <li>
-                <router-link to = "/login">Login</router-link>
+                <router-link to = "/contact">Contacts</router-link>
             </li>
         </ul>
     </header>
