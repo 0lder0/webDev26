@@ -29,6 +29,11 @@ const createTblQuery = `
         id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
         email VARCHAR(200) NOT NULL UNIQUE,
         password VARCHAR(200) NOT NULL 
+    );
+    CREATE TABLE IF NOT EXISTS "posts" (
+        id SERIAL PRIMARY KEY,
+        date DATE NOT NULL,
+        text TEXT NOT NULL 
     );`;
 
 execute(createTblQuery).then(result => {
@@ -36,5 +41,7 @@ execute(createTblQuery).then(result => {
         console.log('Table "users" is created');
     }
 });
+
+
 
 module.exports = pool;

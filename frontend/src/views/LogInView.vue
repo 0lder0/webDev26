@@ -1,14 +1,14 @@
 <template>
     <div class="login-container">
         <h1>Log In</h1>
-        <form class="login-form" @submit.prevent="handleSubmit">
+        <form class="login-form">
             <input class="form-control" type="email" placeholder="Email" v-model="email" required />
-            <input  class="form-control" type="password" placeholder="Password" v-model="password" required @input="validatePassword"/>
+            <input  class="form-control" type="password" placeholder="Password" v-model="password" required/>
             <div v-if="passwordErrors.length > 0" class="error-message">
                 the password is not valid - {{ passwordErrors.join(', ') }}
             </div>
             <div class="button-container">
-                <button class="btn btn-primary" type="submit">Log In</button>
+                <button class="btn btn-primary" type="submit" v-on:click="sendLoginRequest">Log In</button>
                     <t>OR</t>
                 <button class="btn btn-primary" type="submit">Sign Up</button>
             </div>
@@ -55,6 +55,20 @@ export default {
             if (this.validatePassword()) {
                 this.$router.push({ name: 'home' });
             }
+        },
+        sendLoginRequest() {
+            var data = {
+                email: this.email,
+                password: this.password
+            }
+            fetch("http://localhost:3000/auth/login", {
+                method: "POST",
+                headers: {
+                "Content-Type": "application/json",
+                },
+                credentials: 'include', //  Don't forget to specify this if you need cookies
+                body: JSON.stringify(data)
+            })
         }
     }
 }
