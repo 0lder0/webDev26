@@ -10,7 +10,7 @@
             <div class="button-container">
                 <button class="btn btn-primary" type="submit" v-on:click="sendLoginRequest">Log In</button>
                     <t>OR</t>
-                <button class="btn btn-primary" type="submit">Sign Up</button>
+                <button class="btn btn-primary" type="submit" v-on:click="rerouteToSignUp">Sign Up</button>
             </div>
         </form>
     </div>
@@ -66,10 +66,23 @@ export default {
                 headers: {
                 "Content-Type": "application/json",
                 },
-                credentials: 'include', //  Don't forget to specify this if you need cookies
+                credentials: 'include',
                 body: JSON.stringify(data)
             })
+                .then((response) => response.json())
+                .then((data) => {
+                console.log(data);
+                //this.$router.push("/");
+                location.assign("/");
+                })
+                .catch((e) => {
+                    console.log(e);
+                    console.log("error");
+                });
+                },
+            rerouteToSignUp(){
+                this.$router.push("/signup")
+            }
         }
     }
-}
 </script>
