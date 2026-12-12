@@ -1,27 +1,21 @@
 <template>
-  <div class="auth-wrapper">
-    <div class="auth-card">
-      <h2 class="card-title">A Post</h2>
-      <form @submit.prevent="updatePost">
-        <div class="auth-row">
-          <label for="edit-body">Body</label>
-          <input
-            id="edit-body"
-            type="text"
-            placeholder="body"
-            v-model="text"
-            required
-          />
-        </div>
-
-        <div class="auth-actions">
-          <button type="submit" class="pill-btn">Update</button>
-          <button type="button" class="pill-btn" @click="deletePost">
-            Delete
-          </button>
-        </div>
-      </form>
-    </div>
+  <div class="login-container">
+    <h1>A Post</h1>
+    <form class="add-post-form" @submit.prevent="updatePost">
+      <div class="form-row">
+        <label for="body">Body</label>
+        <textarea
+          id="body"
+          placeholder="Body"
+          v-model="text"
+          required
+        ></textarea>
+      </div>
+      <div class="submit-row" style="gap: 15px;">
+        <button type="submit">Update</button>
+        <button type="button" @click="deletePost">Delete</button>
+      </div>
+    </form>
   </div>
 </template>
 

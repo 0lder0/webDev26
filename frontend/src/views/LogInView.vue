@@ -1,46 +1,36 @@
 <template>
-  <div class="auth-wrapper">
-    <div class="auth-card">
-      <form @submit.prevent="sendLoginRequest">
-        <div class="auth-row">
-          <label for="login-email">Email</label>
-          <input
-            id="login-email"
-            type="email"
-            placeholder="Email"
-            v-model="email"
-            required
-          />
-        </div>
-
-        <div class="auth-row">
-          <label for="login-password">Password</label>
-          <input
-            id="login-password"
-            type="password"
-            placeholder="Password"
-            v-model="password"
-            required
-            @input="validatePassword"
-          />
-        </div>
-
-        <div v-if="passwordErrors.length > 0" class="error-message">
-          The password is not valid - {{ passwordErrors.join(', ') }}
-        </div>
-        <div v-if="serverError" class="error-message">
-          {{ serverError }}
-        </div>
-
-        <div class="auth-actions">
-          <button class="pill-btn" type="submit">Login</button>
-          <span class="or-text">Or</span>
-          <button class="pill-btn" type="button" @click="rerouteToSignUp">
-            Signup
-          </button>
-        </div>
-      </form>
-    </div>
+  <div class="login-container">
+    <h1>Log In</h1>
+    <form class="login-form" @submit.prevent="sendLoginRequest">
+      <input
+        class="form-control"
+        type="email"
+        placeholder="Email"
+        v-model="email"
+        required
+      />
+      <input
+        class="form-control"
+        type="password"
+        placeholder="Password"
+        v-model="password"
+        required
+        @input="validatePassword"
+      />
+      <div v-if="passwordErrors.length > 0" class="error-message">
+        the password is not valid - {{ passwordErrors.join(', ') }}
+      </div>
+      <div v-if="serverError" class="error-message">
+        {{ serverError }}
+      </div>
+      <div class="button-container" style="display: flex; align-items: center; gap: 10px;">
+        <button class="btn btn-primary" type="submit">Log In</button>
+        <span>OR</span>
+        <button class="btn btn-primary" type="button" @click="rerouteToSignUp">
+          Sign Up
+        </button>
+      </div>
+    </form>
   </div>
 </template>
 

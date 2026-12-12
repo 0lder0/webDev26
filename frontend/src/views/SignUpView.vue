@@ -1,42 +1,30 @@
 <template>
-  <div class="auth-wrapper">
-    <div class="auth-card">
-      <form @submit.prevent="signupRequest">
-        <div class="auth-row">
-          <label for="signup-email">Email</label>
-          <input
-            id="signup-email"
-            type="email"
-            placeholder="Email"
-            v-model="email"
-            required
-          />
-        </div>
-
-        <div class="auth-row">
-          <label for="signup-password">Password</label>
-          <input
-            id="signup-password"
-            type="password"
-            placeholder="Password"
-            v-model="password"
-            required
-            @input="validatePassword"
-          />
-        </div>
-
-        <div v-if="passwordErrors.length > 0" class="error-message">
-          The password is not valid - {{ passwordErrors.join(', ') }}
-        </div>
-        <div v-if="serverError" class="error-message">
-          {{ serverError }}
-        </div>
-
-        <div class="auth-actions">
-          <button class="pill-btn" type="submit">Signup</button>
-        </div>
-      </form>
-    </div>
+  <div class="login-container">
+    <h1>Sign Up</h1>
+    <form class="login-form" @submit.prevent="signupRequest">
+      <input
+        class="form-control"
+        type="email"
+        placeholder="Email"
+        v-model="email"
+        required
+      />
+      <input
+        class="form-control"
+        type="password"
+        placeholder="Password"
+        v-model="password"
+        required
+        @input="validatePassword"
+      />
+      <div v-if="passwordErrors.length > 0" class="error-message">
+        the password is not valid - {{ passwordErrors.join(', ') }}
+      </div>
+      <div v-if="serverError" class="error-message">
+        {{ serverError }}
+      </div>
+      <button class="btn btn-primary" type="submit">Sign Up</button>
+    </form>
   </div>
 </template>
 
@@ -99,7 +87,7 @@ export default {
 
         const resData = await response.json();
         if (!response.ok) {
-          this.serverError = resData.error || 'User already exists or signup failed';
+          this.serverError = resData.error || 'Signup failed';
           return;
         }
 
