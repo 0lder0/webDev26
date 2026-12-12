@@ -1,7 +1,7 @@
 <template>
   <div class="login-container">
     <h1>Sign Up</h1>
-    <form class="login-form" @submit.prevent="signupRequest">
+    <form class="login-form">
       <input
         class="form-control"
         type="email"
@@ -15,7 +15,6 @@
         placeholder="Password"
         v-model="password"
         required
-        @input="validatePassword"
       />
       <div v-if="passwordErrors.length > 0" class="error-message">
         the password is not valid - {{ passwordErrors.join(', ') }}
@@ -23,7 +22,7 @@
       <div v-if="serverError" class="error-message">
         {{ serverError }}
       </div>
-      <button class="btn btn-primary" type="submit">Sign Up</button>
+      <button class="btn btn-primary" type="submit" @click="signupRequest">Sign Up</button>
     </form>
   </div>
 </template>
@@ -68,7 +67,6 @@ export default {
     },
     async signupRequest() {
       this.serverError = '';
-      if (!this.validatePassword()) return;
 
       const data = {
         email: this.email,
